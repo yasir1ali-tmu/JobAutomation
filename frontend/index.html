@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YM JobHub - AI Job Automation</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-card">
+            <!-- Logo -->
+            <div class="logo-section">
+                <div class="logo-icon">🚀</div>
+                <h1 class="logo-text">
+                    <span class="text-gradient">YM</span> JobHub
+                </h1>
+                <p class="logo-subtitle">🤖 AI-Powered Job Automation</p>
+                <p class="logo-credit">by Yasir & Mehreen ❤️</p>
+            </div>
+
+            <!-- Theme Selector Button -->
+            <button id="theme-btn" class="theme-button">
+                <i data-lucide="palette"></i>
+            </button>
+
+            <!-- Theme Selector Panel -->
+            <div id="theme-panel" class="theme-panel hidden">
+                <div class="theme-header">
+                    <h3>Choose Your Theme</h3>
+                    <button id="close-theme" class="close-btn">×</button>
+                </div>
+                <div class="theme-grid">
+                    <button class="theme-option" data-theme="purple">
+                        <div class="theme-preview purple-preview"></div>
+                        <span>💜 Purple Dream</span>
+                    </button>
+                    <button class="theme-option" data-theme="blue">
+                        <div class="theme-preview blue-preview"></div>
+                        <span>🌊 Ocean Blue</span>
+                    </button>
+                    <button class="theme-option" data-theme="green">
+                        <div class="theme-preview green-preview"></div>
+                        <span>🌲 Forest Green</span>
+                    </button>
+                    <button class="theme-option" data-theme="orange">
+                        <div class="theme-preview orange-preview"></div>
+                        <span>🌅 Sunset Orange</span>
+                    </button>
+                    <button class="theme-option" data-theme="red">
+                        <div class="theme-preview red-preview"></div>
+                        <span>💎 Ruby Red</span>
+                    </button>
+                    <button class="theme-option" data-theme="indigo">
+                        <div class="theme-preview indigo-preview"></div>
+                        <span>👑 Royal Indigo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" id="login-tab">Login</button>
+                <button class="tab" id="signup-tab">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="form">
+                <div class="form-group">
+                    <label>📧 Email Address</label>
+                    <input type="email" id="login-email" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>🔒 Password</label>
+                    <div class="password-input">
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" data-target="login-password">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">🔓 Login Securely</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="form hidden">
+                <div class="form-group">
+                    <label>👤 Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label>📧 Email Address</label>
+                    <input type="email" id="signup-email" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>🔒 Password</label>
+                    <div class="password-input">
+                        <input type="password" id="signup-password" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" data-target="signup-password">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+                    <small class="password-hint">🔐 Password encrypted with bcrypt</small>
+                </div>
+                <div class="form-group">
+                    <label>📍 Location</label>
+                    <input type="text" id="signup-location" placeholder="Richmond Hill, Ontario" value="Richmond Hill, Ontario">
+                </div>
+                <button type="submit" class="btn-primary">🚀 Create Free Account</button>
+            </form>
+
+            <!-- Social Login -->
+            <div class="social-login">
+                <div class="divider">
+                    <span>Or connect with</span>
+                </div>
+                <div class="social-buttons">
+                    <button class="social-btn" data-provider="github">
+                        <i data-lucide="github"></i>
+                    </button>
+                    <button class="social-btn" data-provider="linkedin">
+                        <i data-lucide="linkedin"></i>
+                    </button>
+                    <button class="social-btn" data-provider="mail">
+                        <i data-lucide="mail"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Strip -->
+        <div class="features-strip">
+            <div class="feature-card">
+                <div class="feature-value">100%</div>
+                <div class="feature-label">FREE Forever</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-value">AI</div>
+                <div class="feature-label">Powered</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-value">ATS</div>
+                <div class="feature-label">Optimized</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-screen" class="dashboard-container hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon-small">🚀</div>
+                    <div>
+                        <div class="logo-text-small">
+                            <span class="text-gradient">YM</span> JobHub
+                        </div>
+                        <div class="logo-subtitle-small">by Yasir & Mehreen</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="dashboard">
+                    <i data-lucide="home"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-page="jobs">
+                    <i data-lucide="search"></i>
+                    <span>Find Jobs</span>
+                </button>
+                <button class="nav-item" data-page="resume">
+                    <i data-lucide="file-text"></i>
+                    <span>Resume Builder</span>
+                </button>
+                <button class="nav-item" data-page="applications">
+                    <i data-lucide="briefcase"></i>
+                    <span>My Applications</span>
+                </button>
+                <button class="nav-item" data-page="analytics">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>Analytics</span>
+                </button>
+                <button class="nav-item" data-page="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item" id="sidebar-theme-btn">
+                    <i data-lucide="palette"></i>
+                    <span>Change Theme</span>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar">Y</div>
+                    <div class="user-info">
+                        <div class="user-name">Yasir Ali</div>
+                        <div class="user-plan">Free Forever</div>
+                    </div>
+                    <button id="logout-btn" class="logout-btn">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="page-dashboard" class="page active">
+                <div class="page-header">
+                    <div>
+                        <h1>Welcome back, Yasir! 👋</h1>
+                        <p>Your AI assistant found 89 new jobs today</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-secondary">
+                            <i data-lucide="bell"></i>
+                            Alerts
+                        </button>
+                        <button class="btn-primary" id="start-scraping-btn">
+                            <i data-lucide="play"></i>
+                            Start Scraping
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon purple">
+                                <i data-lucide="database"></i>
+                            </div>
+                            <span class="stat-change">+89</span>
+                        </div>
+                        <div class="stat-value">1,247</div>
+                        <div class="stat-label">Jobs Scraped Today</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon blue">
+                                <i data-lucide="zap"></i>
+                            </div>
+                            <span class="stat-change">+12</span>
+                        </div>
+                        <div class="stat-value">143</div>
+                        <div class="stat-label">Auto-Applied</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon green">
+                                <i data-lucide="user"></i>
+                            </div>
+                            <span class="stat-change">+5</span>
+                        </div>
+                        <div class="stat-value">23</div>
+                        <div class="stat-label">Interviews Scheduled</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon orange">
+                                <i data-lucide="trending-up"></i>
+                            </div>
+                            <span class="stat-change">+8%</span>
+                        </div>
+                        <div class="stat-value">31%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+
+                <!-- Distance Range Selector -->
+                <div class="range-selector-card">
+                    <div class="range-header">
+                        <div>
+                            <h2><i data-lucide="map-pin"></i> Job Search Range</h2>
+                            <p>Customize your job search radius from Richmond Hill</p>
+                        </div>
+                        <div class="range-value">
+                            <span id="range-display">50</span>km
+                        </div>
+                    </div>
+                    <input type="range" id="distance-range" min="5" max="100" value="50" class="range-slider">
+                    <div class="range-labels">
+                        <span>5km</span>
+                        <span>25km</span>
+                        <span>50km</span>
+                        <span>100km</span>
+                    </div>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="content-grid">
+                    <!-- Scraping Sources -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i data-lucide="database"></i> Scraping Sources</h2>
+                            <span class="status-badge active">7 Active</span>
+                        </div>
+                        <div class="source-list">
+                            <div class="source-item">
+                                <div class="source-info">
+                                    <span class="status-dot active"></span>
+                                    <span class="source-name">LinkedIn</span>
+                                </div>
+                                <div class="source-stats">
+                                    <span class="job-count">456 jobs</span>
+                                    <span class="speed-badge fast">Fast</span>
+                                </div>
+                            </div>
+                            <div class="source-item">
+                                <div class="source-info">
+                                    <span class="status-dot active"></span>
+                                    <span class="source-name">Indeed Canada</span>
+                                </div>
+                                <div class="source-stats">
+                                    <span class="job-count">389 jobs</span>
+                                    <span class="speed-badge fast">Fast</span>
+                                </div>
+                            </div>
+                            <div class="source-item">
+                                <div class="source-info">
+                                    <span class="status-dot active"></span>
+                                    <span class="source-name">Glassdoor</span>
+                                </div>
+                                <div class="source-stats">
+                                    <span class="job-count">234 jobs</span>
+                                    <span class="speed-badge medium">Medium</span>
+                                </div>
+                            </div>
+                            <div class="source-item">
+                                <div class="source-info">
+                                    <span class="status-dot active"></span>
+                                    <span class="source-name">Monster.ca</span>
+                                </div>
+                                <div class="source-stats">
+                                    <span class="job-count">168 jobs</span>
+                                    <span class="speed-badge medium">Medium</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connected Apps -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i data-lucide="globe"></i> Connected Accounts</h2>
+                            <button class="btn-link">+ Add New</button>
+                        </div>
+                        <div class="app-list">
+                            <div class="app-item connected">
+                                <div class="app-icon linkedin">
+                                    <i data-lucide="linkedin"></i>
+                                </div>
+                                <div class="app-info">
+                                    <div class="app-name">LinkedIn Profile</div>
+                                    <div class="app-status">Synced 2 min ago</div>
+                                </div>
+                                <i data-lucide="check-circle" class="check-icon"></i>
+                            </div>
+                            <div class="app-item connected">
+                                <div class="app-icon github">
+                                    <i data-lucide="github"></i>
+                                </div>
+                                <div class="app-info">
+                                    <div class="app-name">GitHub Account</div>
+                                    <div class="app-status">Synced 5 min ago</div>
+                                </div>
+                                <i data-lucide="check-circle" class="check-icon"></i>
+                            </div>
+                            <div class="app-item connected">
+                                <div class="app-icon gmail">
+                                    <i data-lucide="mail"></i>
+                                </div>
+                                <div class="app-info">
+                                    <div class="app-name">Gmail Integration</div>
+                                    <div class="app-status">Active</div>
+                                </div>
+                                <i data-lucide="check-circle" class="check-icon"></i>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon indeed">
+                                    <i data-lucide="globe"></i>
+                                </div>
+                                <div class="app-info">
+                                    <div class="app-name">Indeed Profile</div>
+                                    <div class="app-status">Not connected</div>
+                                </div>
+                                <button class="btn-link-small">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-card" data-action="resume">
+                        <i data-lucide="file-text"></i>
+                        <h3>Build ATS Resume</h3>
+                        <p>Create professional, ATS-optimized resume</p>
+                    </button>
+                    <button class="action-card" data-action="auto-apply">
+                        <i data-lucide="zap"></i>
+                        <h3>Auto-Apply Jobs</h3>
+                        <p>AI applies to matching jobs automatically</p>
+                    </button>
+                    <button class="action-card" data-action="analytics">
+                        <i data-lucide="bar-chart-3"></i>
+                        <h3>View Analytics</h3>
+                        <p>Track progress and success metrics</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Other Pages (Jobs, Resume, etc.) -->
+            <div id="page-jobs" class="page">
+                <h1>Find Jobs - Coming Soon</h1>
+            </div>
+            <div id="page-resume" class="page">
+                <h1>Resume Builder - Coming Soon</h1>
+            </div>
+            <div id="page-applications" class="page">
+                <h1>My Applications - Coming Soon</h1>
+            </div>
+            <div id="page-analytics" class="page">
+                <h1>Analytics - Coming Soon</h1>
+            </div>
+            <div id="page-settings" class="page">
+                <h1>Settings - Coming Soon</h1>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
