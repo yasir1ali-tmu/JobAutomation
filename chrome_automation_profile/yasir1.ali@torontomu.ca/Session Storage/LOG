@@ -1,3 +1,4 @@
-2026/01/07-16:53:49.928 6570 Reusing MANIFEST C:\Users\Zbook\Desktop\JobAutomation\chrome_automation_profile\yasir1.ali@torontomu.ca\Session Storage/MANIFEST-000001
-2026/01/07-16:53:49.931 6570 Recovering log #3
-2026/01/07-16:53:49.935 6570 Reusing old log C:\Users\Zbook\Desktop\JobAutomation\chrome_automation_profile\yasir1.ali@torontomu.ca\Session Storage/000003.log 
+2026/01/08-00:17:41.538 58b0 Creating DB C:\Users\Zbook\Desktop\JobAutomation\chrome_automation_profile\yasir1.ali@torontomu.ca\Session Storage since it was missing.
+2026/01/08-00:17:41.572 58b0 Reusing MANIFEST C:\Users\Zbook\Desktop\JobAutomation\chrome_automation_profile\yasir1.ali@torontomu.ca\Session Storage/MANIFEST-000001
+2026/01/08-00:17:41.573 58b0 Recovering log #3
+2026/01/08-00:17:41.577 58b0 Reusing old log C:\Users\Zbook\Desktop\JobAutomation\chrome_automation_profile\yasir1.ali@torontomu.ca\Session Storage/000003.log 

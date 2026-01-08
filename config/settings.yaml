@@ -1,0 +1,92 @@
+# Job Search Settings
+job_search:
+  platforms:
+    - linkedin
+    - indeed
+    - glassdoor
+  
+  keywords:
+    - "software engineer"
+    - "python developer"
+    - "full stack developer"
+  
+  location: "Remote"
+  
+  filters:
+    experience_level:
+      - "Entry level"
+      - "Associate"
+      - "Mid-Senior level"
+    
+    job_type:
+      - "Full-time"
+      - "Contract"
+      - "Part-time"
+    
+    date_posted: "Past Week"  # Past 24 hours, Past Week, Past Month
+    
+    salary_min: 0
+    remote_only: true
+    easy_apply_only: true
+
+# Anti-Detection Settings
+stealth:
+  random_delays: true
+  delay_min: 2
+  delay_max: 5
+  
+  human_like_scrolling: true
+  random_mouse_movement: true
+  
+  user_agent_rotation: true
+  proxy_rotation: false  # Set true if you have proxies
+  
+  headless: false  # Keep false for better stealth
+
+# Rate Limiting (Avoid Bans)
+rate_limits:
+  applications_per_hour: 15
+  applications_per_day: 100
+  
+  searches_per_hour: 30
+  page_load_delay: 3
+
+# AI Settings (Free APIs)
+ai:
+  enabled: true
+  
+  # Hugging Face Free API
+  resume_optimizer:
+    enabled: true
+    model: "gpt2"  # Free model
+  
+  cover_letter:
+    enabled: true
+    template_based: true
+
+# Notification Settings
+notifications:
+  email:
+    enabled: false
+  
+  desktop:
+    enabled: true
+  
+  sound:
+    enabled: true
+
+# Data Export
+export:
+  excel: true
+  csv: true
+  json: false
+  
+  backup_frequency: "daily"
+  archive_after_days: 30
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  console: true
+  file: true
+  max_file_size: "10MB"
